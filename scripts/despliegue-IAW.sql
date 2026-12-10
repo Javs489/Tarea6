@@ -9,7 +9,7 @@ CREATE USER IF NOT EXISTS 'php'@'localhost' IDENTIFIED BY 'Php2026!';
 GRANT SELECT, INSERT, UPDATE, DELETE ON IAW.* TO 'php'@'localhost';
 FLUSH PRIVILEGES;
 
--- 3. Seleccionar la base de datos y crear tabla "usuario"
+-- 3. Seleccionar la base de datos y crear tabla "usuario", también definir directiva para evitar duplicados en el nombre de usuario (UNIQUE)
 USE IAW;
 
 CREATE TABLE IF NOT EXISTS usuario (
