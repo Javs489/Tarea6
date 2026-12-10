@@ -13,6 +13,7 @@ Hay un bug con el usuario administrador. Si entras como "admin" no se ven los lo
 
 Evolucionar el ejercicio de la tarea 6 para añadirle:
 
+```
 Conexión a BBDD, para lo cual: 
  Instalaremos un SGBD MariaDB 
  Crearemos una Base de datos llamada IAW 
@@ -23,5 +24,6 @@ Una sección nueva en nuestra web para la gestión de usuarios donde solo podrá
 Una página de auto registro, similar al login, donde los usuarios se podrán dar de alta.
 Un apartado de perfíl del usuario donde ver sus datos y con un botón poder borrar su cuenta.
 Copiar parte del trabajo de otro grupo, indicando en el código que parte es la copiada y el por qué.
+```
 
 Hemos vinculado la parte de Login y Cambiar contraseña con la tabla usuario de la Base de datos. (features)
