@@ -1,3 +1,0 @@
-# USER:PASSWORD
-Admin:admin123
-pablo:pelicano123

@@ -1,49 +1,30 @@
 <?php
 session_start();
+require_once __DIR__ . '/../includes/db.php';
+
 $error = "";
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $usuarioInput = trim($_POST['usuario'] ?? '');
     $passInput = $_POST['contrasena'] ?? '';
-    $fichero = __DIR__ . '/credenciales.txt';
 
-    if (file_exists($fichero)) {
-        $credenciales = [];
-        $lineas = file($fichero, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+    $consulta = $conexion->prepare('SELECT id, nombre, password, rol FROM usuario WHERE nombre = :nombre LIMIT 1');
+    $consulta->execute(['nombre' => $usuarioInput]);
+    $user = $consulta->fetch();
 
-        foreach ($lineas as $linea) {
-            // Divide solo en los dos primeros campos por si la contraseña contiene ':'
-            $partes = explode(':', trim($linea), 2);
-            if (count($partes) === 2) {
-                $credenciales[] = [
-                    'user' => trim($partes[0]),
-                    'pass' => $partes[1],
-                ];
-            }
-        }
+    if ($user && password_verify($passInput, $user['password'])) {
+        session_regenerate_id(true);
+        $_SESSION['usuario'] = $user['nombre'];
+        $_SESSION['user_id'] = (int) $user['id'];
+        $_SESSION['rol']     = $user['rol'];
 
-        $loginValido = false;
-        foreach ($credenciales as $item) {
-            if ($item['user'] === $usuarioInput && $item['pass'] === $passInput) {
-                $loginValido = true;
-                break;
-            }
-        }
+        $logMsg = "[" . date("Y-m-d H:i:s") . "] - Usuario: $usuarioInput - Acción: Login exitoso\n";
+        file_put_contents(__DIR__ . '/log.txt', $logMsg, FILE_APPEND);
 
-        if ($loginValido) {
-            session_regenerate_id(true);
-            $_SESSION['usuario'] = $usuarioInput;
-
-            $logMsg = "[" . date("Y-m-d H:i:s") . "] - Usuario: $usuarioInput - Acción: Login exitoso\n";
-            file_put_contents(__DIR__ . '/log.txt', $logMsg, FILE_APPEND);
-
-            header("Location: ../index.php");
-            exit();
-        } else {
-            $error = "Usuario o contraseña incorrectos.";
-        }
+        header("Location: ../index.php");
+        exit();
     } else {
-        $error = "No se encuentra el fichero de credenciales.";
+        $error = "Usuario o contraseña incorrectos.";
     }
 }
 ?>

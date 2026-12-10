@@ -1,2 +1,0 @@
-[2026-12-02 19:37:59] - Usuario: Admin - Acción: Login exitoso
-[2026-12-02 19:38:03] - Usuario: Admin - Acción: Cierre de sesión
