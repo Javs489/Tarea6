@@ -13,16 +13,16 @@ if (session_status() === PHP_SESSION_NONE) {
         <ul class="navbar-nav mr-auto">
             <?php if (isset($_SESSION['usuario'])): ?>
                 <li class="nav-item">
-                    <a class="nav-link" href="/ejercicios/index1.php">Edad</a>
+                    <a class="nav-link" href="/ejercicios/VEdad.php">Edad</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="/ejercicios/index2.php">Número Invertido</a>
+                    <a class="nav-link" href="/ejercicios/NInvertido.php">Número Invertido</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="/ejercicios/index3.php">Calculadora normal</a>
+                    <a class="nav-link" href="/ejercicios/CBasica.php">Calculadora normal</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="/ejercicios/index4.php">Calculadora Científica</a>
+                    <a class="nav-link" href="/ejercicios/CCientifica.php">Calculadora Científica</a>
                 </li>
 
 
