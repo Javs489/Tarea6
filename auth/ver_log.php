@@ -6,7 +6,7 @@ if (!isset($_SESSION['usuario']))
     header("Location: login.php");
     exit();
 }
-if ($_SESSION['usuario'] !== 'Admin') 
+if (($_SESSION['rol'] ?? '') !== 'admin')
     {
     http_response_code(403);
     die("Denegado: El usuario Admin puede ver el log.");
