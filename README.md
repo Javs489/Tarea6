@@ -11,3 +11,17 @@ En parejas hacer un fork para evolucionar el ejercicio de la tarea 5 para añadi
 
 Hay un bug con el usuario administrador. Si entras como "admin" no se ven los logs, pero si entras como "Admin" si te dejará verlos.
 
+Evolucionar el ejercicio de la tarea 6 para añadirle:
+
+Conexión a BBDD, para lo cual: 
+ Instalaremos un SGBD MariaDB 
+ Crearemos una Base de datos llamada IAW 
+ Un usuario php con permisos de consulta, insercción, actualización y borrado de datos.
+ Una tabla usuario, con el nombre del usuario, el password encriptado, y el rol
+ El usuario Admin con password 1234
+Una sección nueva en nuestra web para la gestión de usuarios donde solo podrá entrar el Admin a ver los usuarios dados de alta, editarlos y borrarlos.
+Una página de auto registro, similar al login, donde los usuarios se podrán dar de alta.
+Un apartado de perfíl del usuario donde ver sus datos y con un botón poder borrar su cuenta.
+Copiar parte del trabajo de otro grupo, indicando en el código que parte es la copiada y el por qué.
+
+Hemos vinculado la parte de Login y Cambiar contraseña con la tabla usuario de la Base de datos. (features)
