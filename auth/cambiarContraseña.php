@@ -1,5 +1,7 @@
 <?php
 session_start();
+require_once __DIR__ . '/../includes/db.php';
+
 if (!isset($_SESSION['usuario'])) 
     {
     header("Location: login.php");
@@ -14,36 +16,27 @@ if ($_SERVER["REQUEST_METHOD"] == "POST")
     $passNueva = $_POST['contrasenaNueva'] ?? '';
     $repetirPass = $_POST['repetirContrasena'] ?? '';
 
+    $consulta = $conexion->prepare('SELECT password FROM usuario WHERE id = ?');
+    $consulta->execute([$_SESSION['user_id']]);
+    $fila = $consulta->fetch();
 
-    $fichero = 'credenciales.txt';
-
-    if (!file_exists($fichero)) 
+    if (!$fila || !password_verify($passActual, $fila['password']))
     {
-        $mensaje = "No se encuentra el fichero de credenciales.";
+        $mensaje = "La contraseña actual es incorrecta.";
+        $tipoAlerta = "alert-danger";
+    } 
+    elseif ($passNueva !== $repetirPass) 
+    {
+        $mensaje = "Las nuevas contraseñas no coinciden.";
         $tipoAlerta = "alert-danger";
     } 
     else 
     {
-        $contenido = file_get_contents($fichero);
+        $consulta = $conexion->prepare('UPDATE usuario SET password = ? WHERE id = ?');
+        $consulta->execute([password_hash($passNueva, PASSWORD_DEFAULT), $_SESSION['user_id']]);
 
-        if (!str_contains($contenido, $passActual))
-        {
-            $mensaje = "La contraseña actual es incorrecta.";
-            $tipoAlerta = "alert-danger";
-        } 
-        elseif ($passNueva !== $repetirPass) 
-        {
-            $mensaje = "Las nuevas contraseñas no coinciden.";
-            $tipoAlerta = "alert-danger";
-        } 
-        else 
-        {
-            $nuevoContenido = str_replace($passActual, $passNueva, $contenido);
-            file_put_contents($fichero, $nuevoContenido);
-
-            $mensaje = "Contraseña actualizada";
-            $tipoAlerta = "alert-success";
-        }
+        $mensaje = "Contraseña actualizada";
+        $tipoAlerta = "alert-success";
     }
 }
 ?>
