@@ -26,9 +26,12 @@ if (session_status() === PHP_SESSION_NONE) {
                 </li>
 
 
-                <?php if ($_SESSION['usuario'] === 'Admin'): ?>
+                <?php if (($_SESSION['rol'] ?? '') === 'admin'): ?>
                     <li class="nav-item">
                         <a class="nav-link text-warning font-weight-bold" href="/auth/ver_log.php">Ver Log</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-warning font-weight-bold" href="/auth/GestionUsuarios.php">Gestión de usuarios</a>
                     </li>
                 <?php endif; ?>
             <?php endif; ?>
