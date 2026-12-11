@@ -32,7 +32,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && ($_POST['accion'] ?? '') === 'borra
     if ($DatosDelUsuario['rol'] === 'admin') 
     {
         $MensajeDeError = "Un administrador no puede borrar su propia cuenta.";
-    } elseif (!$FilaDeContrasena || !password_verify($ContrasenaDeConfirmacion, $FilaDeContrasena['password'])) 
+    } 
+    elseif (!$FilaDeContrasena || !password_verify($ContrasenaDeConfirmacion, $FilaDeContrasena['password'])) 
     {
         $MensajeDeError = "La contraseña es incorrecta, no se ha borrado la cuenta.";
     } 
