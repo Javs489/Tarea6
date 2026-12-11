@@ -4,7 +4,8 @@ require_once __DIR__ . '/../includes/db.php';
 
 $error = "";
 
-if ($_SERVER["REQUEST_METHOD"] === "POST") {
+if ($_SERVER["REQUEST_METHOD"] === "POST") 
+    {
     $usuarioInput = trim($_POST['usuario'] ?? '');
     $passInput = $_POST['contrasena'] ?? '';
 
@@ -12,7 +13,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $consulta->execute(['nombre' => $usuarioInput]);
     $user = $consulta->fetch();
 
-    if ($user && password_verify($passInput, $user['password'])) {
+    if ($user && password_verify($passInput, $user['password'])) 
+    {
         session_regenerate_id(true);
         $_SESSION['usuario'] = $user['nombre'];
         $_SESSION['user_id'] = (int) $user['id'];
@@ -23,7 +25,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
         header("Location: ../index.php");
         exit();
-    } else {
+    } 
+    else 
+    {
         $error = "Usuario o contraseña incorrectos.";
     }
 }
@@ -50,6 +54,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             <input type="password" name="contrasena" class="form-control" required>
         </div>
         <button type="submit" class="btn btn-warning btn-block">Loguearse</button>
+        <a href="registro.php" class="btn btn-link btn-block">Crear cuenta</a>
     </form>
 </body>
 </html>
