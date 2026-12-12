@@ -26,4 +26,8 @@ Un apartado de perfíl del usuario donde ver sus datos y con un botón poder bor
 Copiar parte del trabajo de otro grupo, indicando en el código que parte es la copiada y el por qué.
 ```
 
-Hemos vinculado la parte de Login y Cambiar contraseña con la tabla usuario de la Base de datos. (features)
+-Hemos vinculado la parte de Login y Cambiar contraseña con la tabla usuario de la Base de datos. (features)
+
+-Como mejora significativa a nivel profesional y real, en la parte de coger algo del trabajo de los compañeros hemos llegado a la siguiente situación; Hemos cogido del repositorio de los compañeros Ernesto y Alvaro. La idea es de que el usuario 'Invitado' pudiera acceder a los ejercicios, me ha parecido buena porque a futuro, se podrían añadir ejercicios "VIPS o Premiums" que requieren crearse una cuenta o para acceder a más ejercicios que están accesibles para usuarios con cuentas. Me ha parecido muy interesante.
+
+De forma paralela, añadí una protección ya que como el usuario invitado no requiere cuenta, cualquiera puede generar un log pues lo he limitado 250 caracteres y que ya no sea limitado para evitar que crezca de tamaño, pudiendo afectar al servidor a nivel rendimiento.
