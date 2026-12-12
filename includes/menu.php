@@ -12,28 +12,28 @@ if (session_status() === PHP_SESSION_NONE)
     <div class="collapse navbar-collapse" id="navbarNav">
 
         <ul class="navbar-nav mr-auto">
-            <?php if (isset($_SESSION['usuario'])): ?>
-                <li class="nav-item">
-                    <a class="nav-link" href="/ejercicios/VEdad.php">Edad</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="/ejercicios/NInvertido.php">Número Invertido</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="/ejercicios/CBasica.php">Calculadora normal</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="/ejercicios/CCientifica.php">Calculadora Científica</a>
-                </li>
+            <!-- Visibles para todos: usuarios con cuenta e invitados -->
+            <li class="nav-item">
+                <a class="nav-link" href="/ejercicios/VEdad.php">Edad</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="/ejercicios/NInvertido.php">Número Invertido</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="/ejercicios/CBasica.php">Calculadora normal</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="/ejercicios/CCientifica.php">Calculadora Científica</a>
+            </li>
 
-                <?php if (($_SESSION['rol'] ?? '') === 'admin'): ?>
-                    <li class="nav-item">
-                        <a class="nav-link text-warning font-weight-bold" href="/auth/ver_log.php">Ver Log</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link text-warning font-weight-bold" href="/auth/GestionUsuarios.php">Gestión de usuarios</a>
-                    </li>
-                <?php endif; ?>
+            <!-- Solo administradores -->
+            <?php if (isset($_SESSION['usuario']) && ($_SESSION['rol'] ?? '') === 'admin'): ?>
+                <li class="nav-item">
+                    <a class="nav-link text-warning font-weight-bold" href="/auth/ver_log.php">Ver Log</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-warning font-weight-bold" href="/auth/GestionUsuarios.php">Gestión de usuarios</a>
+                </li>
             <?php endif; ?>
         </ul>
 
